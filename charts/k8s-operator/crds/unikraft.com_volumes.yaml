@@ -196,7 +196,6 @@ spec:
                 - partial_success
                 type: string
             required:
-            - op_time_us
             - status
             type: object
         type: object
