@@ -17,5 +17,5 @@ type CreateAutoscaleConfigurationPolicyResponse struct {
 	// A list of errors which may have occurred during the request.
 	Errors []ResponseError `json:"errors,omitempty"`
 	// The operation time in microseconds.
-	OpTimeUs uint64 `json:"op_time_us"`
+	OpTimeUs *uint64 `json:"op_time_us,omitempty"`
 }
