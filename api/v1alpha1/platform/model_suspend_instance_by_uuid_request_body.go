@@ -10,6 +10,7 @@ package platform
 // Parameters for suspending the instance.
 type SuspendInstanceByUUIDRequestBody struct {
 	// Timeout for draining connections in milliseconds. No draining
-	// will occur if set to 0. Use -1 for the largest possible value.
-	DrainTimeoutMs *uint64 `json:"drain_timeout_ms,omitempty"`
+	// will occur if set to 0. Use -1 for the largest possible value;
+	// values below -1 are rejected.
+	DrainTimeoutMs *int64 `json:"drain_timeout_ms,omitempty"`
 }
