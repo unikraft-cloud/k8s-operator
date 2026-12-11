@@ -8,12 +8,14 @@
 package platform
 
 // The mutable properties of an instance that can be updated.
-// +kubebuilder:validation:Enum="image";"args";"env";"memory_mb";"vcpus";"scale_to_zero";"tags";"delete_lock";"schedules";"autokill";"hostname";"roms";"dependencies";"sched_priority";"plugins";"annotations"
+// +kubebuilder:validation:Enum="image";"args";"entrypoint";"workdir";"env";"memory_mb";"vcpus";"scale_to_zero";"tags";"delete_lock";"schedules";"autokill";"hostname";"roms";"dependencies";"sched_priority";"plugins";"annotations"
 type MutableInstanceProperty string
 
 const (
 	MutableInstancePropertyImage         MutableInstanceProperty = "image"
 	MutableInstancePropertyArgs          MutableInstanceProperty = "args"
+	MutableInstancePropertyEntrypoint    MutableInstanceProperty = "entrypoint"
+	MutableInstancePropertyWorkdir       MutableInstanceProperty = "workdir"
 	MutableInstancePropertyEnv           MutableInstanceProperty = "env"
 	MutableInstancePropertyMemoryMb      MutableInstanceProperty = "memory_mb"
 	MutableInstancePropertyVcpus         MutableInstanceProperty = "vcpus"
