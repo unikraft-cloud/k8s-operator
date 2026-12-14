@@ -10,9 +10,11 @@ package platform
 // The step policy is a type of autoscaling policy that scales the number of
 // instances in a service by a fixed number of instances at each step. It uses
 // a metric to determine when to scale up or down.
-// +kubebuilder:validation:Enum="cpu"
+// +kubebuilder:validation:Enum="cpu";"inflight_reqs";"reqs_per_sec"
 type StepPolicyMetric string
 
 const (
-	StepPolicyMetricCpu StepPolicyMetric = "cpu"
+	StepPolicyMetricCpu          StepPolicyMetric = "cpu"
+	StepPolicyMetricInflightReqs StepPolicyMetric = "inflight_reqs"
+	StepPolicyMetricReqsPerSec   StepPolicyMetric = "reqs_per_sec"
 )

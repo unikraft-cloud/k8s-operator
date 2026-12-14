@@ -9,11 +9,11 @@ package platform
 
 // AdjustmentType defines the type of adjustment to be made in an autoscaling
 // step policy.
-// +kubebuilder:validation:Enum="change";"exact";"percentage"
+// +kubebuilder:validation:Enum="change";"exact";"percent"
 type AdjustmentType string
 
 const (
-	AdjustmentTypeChange     AdjustmentType = "change"
-	AdjustmentTypeExact      AdjustmentType = "exact"
-	AdjustmentTypePercentage AdjustmentType = "percentage"
+	AdjustmentTypeChange  AdjustmentType = "change"
+	AdjustmentTypeExact   AdjustmentType = "exact"
+	AdjustmentTypePercent AdjustmentType = "percent"
 )

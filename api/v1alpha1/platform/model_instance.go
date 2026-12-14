@@ -69,6 +69,12 @@ type Instance struct {
 	// startup. These arguments can be used to configure the behavior of the
 	// instance and its applications.
 	Args []string `json:"args,omitempty"`
+	// The entrypoint of the instance, which replaces the `Entrypoint` of the
+	// image. Not present when the instance uses the `Entrypoint` of the image.
+	Entrypoint []string `json:"entrypoint,omitempty"`
+	// The working directory of the instance, which replaces the `WorkingDir` of
+	// the image. Not present when the instance uses the `WorkingDir` of the image.
+	Workdir *string `json:"workdir,omitempty"`
 	// Environment variables set for the instance.
 	Env map[string]string `json:"env,omitempty"`
 	// The total number of times the instance has been started. This is a counter
