@@ -7,40 +7,25 @@
 // +k8s:deepcopy-gen=package
 package platform
 
-import "k8s.io/apimachinery/pkg/runtime"
-
-// The property to modify.
-// +kubebuilder:validation:Enum=size_mb;tags;quota_policy;delete_lock
-type UpdateVolumeByUUIDRequestBodyProp string
-
-const (
-	UpdateVolumeByUUIDRequestBodyPropSize_mb      UpdateVolumeByUUIDRequestBodyProp = "size_mb"
-	UpdateVolumeByUUIDRequestBodyPropTags         UpdateVolumeByUUIDRequestBodyProp = "tags"
-	UpdateVolumeByUUIDRequestBodyPropQuota_policy UpdateVolumeByUUIDRequestBodyProp = "quota_policy"
-	UpdateVolumeByUUIDRequestBodyPropDelete_lock  UpdateVolumeByUUIDRequestBodyProp = "delete_lock"
-)
-
-// The operation to perform.
-// +kubebuilder:validation:Enum=set;add;del
-type UpdateVolumeByUUIDRequestBodyOp string
-
-const (
-	UpdateVolumeByUUIDRequestBodyOpSet UpdateVolumeByUUIDRequestBodyOp = "set"
-	UpdateVolumeByUUIDRequestBodyOpAdd UpdateVolumeByUUIDRequestBodyOp = "add"
-	UpdateVolumeByUUIDRequestBodyOpDel UpdateVolumeByUUIDRequestBodyOp = "del"
+import (
+	"k8s.io/apimachinery/pkg/runtime"
 )
 
 type UpdateVolumeByUUIDRequestBody struct {
-	// (Optional).  A client-provided identifier for tracking this operation in the response.
+	// A client-provided identifier for tracking this operation in the response.
 	Id *string `json:"id,omitempty"`
 	// The property to modify.
-	Prop UpdateVolumeByUUIDRequestBodyProp `json:"prop"`
-	// The operation to perform.
-	Op UpdateVolumeByUUIDRequestBodyOp `json:"op"`
+	Prop MutableVolumeProperty `json:"prop"`
+	// The operation to perform. Defaults to `set`.
+	Op *MutableVolumeOperation `json:"op,omitempty"`
 	// The value for the update operation. The type depends on the property and operation:
-	// - For "size_mb": unsigned integer
-	// - For "quota_policy": "static" or "dynamic"
-	// - For "tags": array of Strings
-	// - For "delete_lock": boolean
+	// - For "size_mb": integer, the new size in MiB (SET only). Only volumes on a
+	// filesystem that the host shares as a directory (such as `virtiofs`) can be
+	// resized, and not volumes created with `host_path`. For any other volume
+	// (such as `ext4`), the update fails with "Resizing volume not supported".
+	// The new size cannot be below the space the volume uses.
+	// - For "tags": array of strings
+	// - For "quota_policy": VolumeQuotaPolicy enum value ("static", "dynamic") (SET only)
+	// - For "delete_lock": boolean (SET only)
 	Value *runtime.RawExtension `json:"value,omitempty"`
 }
