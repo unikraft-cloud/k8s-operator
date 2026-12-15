@@ -620,6 +620,27 @@ spec:
                 - error
                 - partial_success
                 type: string
+              warnings:
+                description: A list of warnings about the request, set also on failed
+                  requests.
+                items:
+                  description: A warning about an API request, such as the use of
+                    a deprecated field.
+                  properties:
+                    message:
+                      description: The description of the warning.
+                      type: string
+                    type:
+                      description: The type of the warning. Not set for a generic
+                        warning.
+                      enum:
+                      - deprecated_migration
+                      - deprecated_removal
+                      type: string
+                  required:
+                  - message
+                  type: object
+                type: array
             required:
             - status
             type: object
