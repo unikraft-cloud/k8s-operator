@@ -314,6 +314,11 @@ spec:
                         The TAP device to attach the interface to. Provide it together
                         with ip.
                       type: string
+                    tap_netns:
+                      description: |-
+                        Absolute path of the network namespace that holds tap_name. Defaults to
+                        the platform's namespace.
+                      type: string
                   type: object
                 type: array
               node:
@@ -934,7 +939,8 @@ spec:
                       image:
                         description: |-
                           The image used to create the instance. This is a reference to the
-                          Unikraft image that was used to create the instance.
+                          Unikraft image that was used to create the instance, or `null` if the
+                          image is unknown.
                         type: string
                       max_memory_mb:
                         description: |-
@@ -1107,6 +1113,10 @@ spec:
                             tap_name:
                               description: The TAP device to attach the interface.
                                 Provide it together with ip.
+                              type: string
+                            tap_netns:
+                              description: Network namespace of tap_name. Defaults
+                                to the platform's namespace.
                               type: string
                             uuid:
                               type: string
@@ -2185,7 +2195,8 @@ spec:
                         image:
                           description: |-
                             The image used to create the instance. This is a reference to the
-                            Unikraft image that was used to create the instance.
+                            Unikraft image that was used to create the instance, or `null` if the
+                            image is unknown.
                           type: string
                         max_memory_mb:
                           description: |-
@@ -2358,6 +2369,10 @@ spec:
                               tap_name:
                                 description: The TAP device to attach the interface.
                                   Provide it together with ip.
+                                type: string
+                              tap_netns:
+                                description: Network namespace of tap_name. Defaults
+                                  to the platform's namespace.
                                 type: string
                               uuid:
                                 type: string
