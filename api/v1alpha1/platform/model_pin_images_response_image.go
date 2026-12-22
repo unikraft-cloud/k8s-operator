@@ -27,6 +27,9 @@ type PinImagesResponseImage struct {
 	Name *string `json:"name,omitempty"`
 	// The time the image was created. Only set on success.
 	CreatedAt *metav1.Time `json:"created_at,omitempty"`
+	// The UUID of the user that owns the image. Only set on success, and
+	// only for callers with the `root` permission.
+	Owner *string `json:"owner,omitempty"`
 	// The current state of the image (e.g. `ready`). Only set on success.
 	State *string `json:"state,omitempty"`
 	// The image URL. Only set on success.

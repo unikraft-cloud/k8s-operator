@@ -28,6 +28,9 @@ type Instance struct {
 	Node *string `json:"node,omitempty"`
 	// The time the instance was created.
 	CreatedAt metav1.Time `json:"created_at"`
+	// The UUID of the user that owns the instance. Only returned to callers
+	// with the `root` permission.
+	Owner *string `json:"owner,omitempty"`
 	// The state of the instance. This indicates the current state of the
 	// instance, such as whether it is running, stopped, or in an error state.
 	State InstanceState `json:"state"`
@@ -36,7 +39,8 @@ type Instance struct {
 	// accessible from the public Internet.
 	PrivateFqdn *string `json:"private_fqdn,omitempty"`
 	// The image used to create the instance. This is a reference to the
-	// Unikraft image that was used to create the instance.
+	// Unikraft image that was used to create the instance, or `null` if the
+	// image is unknown.
 	Image string `json:"image"`
 	// The amount of memory in megabytes allocated for the instance. This is the
 	// total amount of memory that is available to the instance for its
