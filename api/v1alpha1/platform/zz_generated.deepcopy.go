@@ -58,6 +58,13 @@ func (in *AbortInstanceMigrationsResponse) DeepCopyInto(out *AbortInstanceMigrat
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -169,6 +176,13 @@ func (in *AcceptInstanceMigrationsResponse) DeepCopyInto(out *AcceptInstanceMigr
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -313,6 +327,13 @@ func (in *AttachVolumesResponse) DeepCopyInto(out *AttachVolumesResponse) {
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -645,6 +666,11 @@ func (in *Certificate) DeepCopyInto(out *Certificate) {
 		**out = **in
 	}
 	in.CreatedAt.DeepCopyInto(&out.CreatedAt)
+	if in.Owner != nil {
+		in, out := &in.Owner, &out.Owner
+		*out = new(string)
+		**out = **in
+	}
 	if in.Subject != nil {
 		in, out := &in.Subject, &out.Subject
 		*out = new(string)
@@ -846,6 +872,13 @@ func (in *CloneVolumesResponse) DeepCopyInto(out *CloneVolumesResponse) {
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -1288,6 +1321,13 @@ func (in *CreateCertificateResponse) DeepCopyInto(out *CreateCertificateResponse
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -1385,6 +1425,13 @@ func (in *CreateCheckpointInstancesResponse) DeepCopyInto(out *CreateCheckpointI
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -1739,6 +1786,11 @@ func (in *CreateInstanceRequestNetworkInterface) DeepCopyInto(out *CreateInstanc
 		*out = new(string)
 		**out = **in
 	}
+	if in.TapNetns != nil {
+		in, out := &in.TapNetns, &out.TapNetns
+		*out = new(string)
+		**out = **in
+	}
 	if in.Ip != nil {
 		in, out := &in.Ip, &out.Ip
 		*out = new(string)
@@ -2027,6 +2079,13 @@ func (in *CreateInstanceResponse) DeepCopyInto(out *CreateInstanceResponse) {
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -2213,6 +2272,13 @@ func (in *CreateServiceGroupResponse) DeepCopyInto(out *CreateServiceGroupRespon
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -2305,6 +2371,13 @@ func (in *CreateTemplateInstancesResponse) DeepCopyInto(out *CreateTemplateInsta
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -2391,6 +2464,13 @@ func (in *CreateTemplateVolumesResponse) DeepCopyInto(out *CreateTemplateVolumes
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -2555,6 +2635,13 @@ func (in *CreateVolumeResponse) DeepCopyInto(out *CreateVolumeResponse) {
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -2824,6 +2911,13 @@ func (in *DeleteCertificatesResponse) DeepCopyInto(out *DeleteCertificatesRespon
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -2910,6 +3004,13 @@ func (in *DeleteCheckpointInstancesResponse) DeepCopyInto(out *DeleteCheckpointI
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -3058,6 +3159,13 @@ func (in *DeleteInstancesResponse) DeepCopyInto(out *DeleteInstancesResponse) {
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -3160,6 +3268,13 @@ func (in *DeleteServiceGroupsResponse) DeepCopyInto(out *DeleteServiceGroupsResp
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -3246,6 +3361,13 @@ func (in *DeleteTemplateInstancesResponse) DeepCopyInto(out *DeleteTemplateInsta
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -3334,6 +3456,13 @@ func (in *DeleteTemplateVolumesResponse) DeepCopyInto(out *DeleteTemplateVolumes
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -3420,6 +3549,13 @@ func (in *DeleteVolumesResponse) DeepCopyInto(out *DeleteVolumesResponse) {
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -3557,6 +3693,13 @@ func (in *DetachVolumesResponse) DeepCopyInto(out *DetachVolumesResponse) {
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -3930,6 +4073,13 @@ func (in *GetCertificatesResponse) DeepCopyInto(out *GetCertificatesResponse) {
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -3986,6 +4136,13 @@ func (in *GetCheckpointHistoryResponse) DeepCopyInto(out *GetCheckpointHistoryRe
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -4086,6 +4243,13 @@ func (in *GetCheckpointInstancesResponse) DeepCopyInto(out *GetCheckpointInstanc
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -4167,6 +4331,13 @@ func (in *GetImagesResponse) DeepCopyInto(out *GetImagesResponse) {
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -4284,6 +4455,13 @@ func (in *GetInstancesLogsResponse) DeepCopyInto(out *GetInstancesLogsResponse) 
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -4409,6 +4587,13 @@ func (in *GetInstancesMetricsResponse) DeepCopyInto(out *GetInstancesMetricsResp
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -4501,6 +4686,13 @@ func (in *GetInstancesResponse) DeepCopyInto(out *GetInstancesResponse) {
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -4541,6 +4733,68 @@ func (in *GetInstancesResponseData) DeepCopy() *GetInstancesResponseData {
 }
 
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *GetNodesResponse) DeepCopyInto(out *GetNodesResponse) {
+	*out = *in
+	if in.Message != nil {
+		in, out := &in.Message, &out.Message
+		*out = new(string)
+		**out = **in
+	}
+	if in.Data != nil {
+		in, out := &in.Data, &out.Data
+		*out = new(GetNodesResponseData)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.Errors != nil {
+		in, out := &in.Errors, &out.Errors
+		*out = make([]ResponseError, len(*in))
+		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
+	if in.OpTimeUs != nil {
+		in, out := &in.OpTimeUs, &out.OpTimeUs
+		*out = new(uint64)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new GetNodesResponse.
+func (in *GetNodesResponse) DeepCopy() *GetNodesResponse {
+	if in == nil {
+		return nil
+	}
+	out := new(GetNodesResponse)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *GetNodesResponseData) DeepCopyInto(out *GetNodesResponseData) {
+	*out = *in
+	if in.Nodes != nil {
+		in, out := &in.Nodes, &out.Nodes
+		*out = make([]Node, len(*in))
+		copy(*out, *in)
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new GetNodesResponseData.
+func (in *GetNodesResponseData) DeepCopy() *GetNodesResponseData {
+	if in == nil {
+		return nil
+	}
+	out := new(GetNodesResponseData)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *GetServiceGroupsResponse) DeepCopyInto(out *GetServiceGroupsResponse) {
 	*out = *in
 	if in.Message != nil {
@@ -4557,6 +4811,13 @@ func (in *GetServiceGroupsResponse) DeepCopyInto(out *GetServiceGroupsResponse) 
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -4615,6 +4876,13 @@ func (in *GetTemplateInstancesResponse) DeepCopyInto(out *GetTemplateInstancesRe
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -4671,6 +4939,13 @@ func (in *GetTemplateVolumesResponse) DeepCopyInto(out *GetTemplateVolumesRespon
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -4729,6 +5004,13 @@ func (in *GetVolumesResponse) DeepCopyInto(out *GetVolumesResponse) {
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -4785,6 +5067,13 @@ func (in *HealthzResponse) DeepCopyInto(out *HealthzResponse) {
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -4856,6 +5145,11 @@ func (in *Image) DeepCopyInto(out *Image) {
 		**out = **in
 	}
 	in.CreatedAt.DeepCopyInto(&out.CreatedAt)
+	if in.Owner != nil {
+		in, out := &in.Owner, &out.Owner
+		*out = new(string)
+		**out = **in
+	}
 	if in.Args != nil {
 		in, out := &in.Args, &out.Args
 		*out = make([]string, len(*in))
@@ -5026,6 +5320,11 @@ func (in *Instance) DeepCopyInto(out *Instance) {
 		**out = **in
 	}
 	in.CreatedAt.DeepCopyInto(&out.CreatedAt)
+	if in.Owner != nil {
+		in, out := &in.Owner, &out.Owner
+		*out = new(string)
+		**out = **in
+	}
 	if in.PrivateFqdn != nil {
 		in, out := &in.PrivateFqdn, &out.PrivateFqdn
 		*out = new(string)
@@ -5436,6 +5735,11 @@ func (in *InstanceNetworkInterface) DeepCopyInto(out *InstanceNetworkInterface) 
 	}
 	if in.TapName != nil {
 		in, out := &in.TapName, &out.TapName
+		*out = new(string)
+		**out = **in
+	}
+	if in.TapNetns != nil {
+		in, out := &in.TapNetns, &out.TapNetns
 		*out = new(string)
 		**out = **in
 	}
@@ -5850,6 +6154,13 @@ func (in *MigrateInstancesResponse) DeepCopyInto(out *MigrateInstancesResponse) 
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -5980,6 +6291,21 @@ func (in *NetworkInterfaceRelay) DeepCopy() *NetworkInterfaceRelay {
 }
 
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *Node) DeepCopyInto(out *Node) {
+	*out = *in
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new Node.
+func (in *Node) DeepCopy() *Node {
+	if in == nil {
+		return nil
+	}
+	out := new(Node)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *PinImageRequestItem) DeepCopyInto(out *PinImageRequestItem) {
 	*out = *in
 	if in.Credentials != nil {
@@ -6054,6 +6380,13 @@ func (in *PinImagesResponse) DeepCopyInto(out *PinImagesResponse) {
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -6119,6 +6452,11 @@ func (in *PinImagesResponseImage) DeepCopyInto(out *PinImagesResponseImage) {
 	if in.CreatedAt != nil {
 		in, out := &in.CreatedAt, &out.CreatedAt
 		*out = (*in).DeepCopy()
+	}
+	if in.Owner != nil {
+		in, out := &in.Owner, &out.Owner
+		*out = new(string)
+		**out = **in
 	}
 	if in.State != nil {
 		in, out := &in.State, &out.State
@@ -6243,6 +6581,13 @@ func (in *QuotasResponse) DeepCopyInto(out *QuotasResponse) {
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -6333,6 +6678,26 @@ func (in *ResponseError) DeepCopy() *ResponseError {
 }
 
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+func (in *ResponseWarning) DeepCopyInto(out *ResponseWarning) {
+	*out = *in
+	if in.Type != nil {
+		in, out := &in.Type, &out.Type
+		*out = new(ResponseWarningType)
+		**out = **in
+	}
+}
+
+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new ResponseWarning.
+func (in *ResponseWarning) DeepCopy() *ResponseWarning {
+	if in == nil {
+		return nil
+	}
+	out := new(ResponseWarning)
+	in.DeepCopyInto(out)
+	return out
+}
+
+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *ResumeUsersRequestItem) DeepCopyInto(out *ResumeUsersRequestItem) {
 	*out = *in
 }
@@ -6364,6 +6729,13 @@ func (in *ResumeUsersResponse) DeepCopyInto(out *ResumeUsersResponse) {
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -6559,6 +6931,11 @@ func (in *ServiceGroup) DeepCopyInto(out *ServiceGroup) {
 		**out = **in
 	}
 	in.CreatedAt.DeepCopyInto(&out.CreatedAt)
+	if in.Owner != nil {
+		in, out := &in.Owner, &out.Owner
+		*out = new(string)
+		**out = **in
+	}
 	if in.Services != nil {
 		in, out := &in.Services, &out.Services
 		*out = make([]Service, len(*in))
@@ -6755,6 +7132,13 @@ func (in *StartInstancesResponse) DeepCopyInto(out *StartInstancesResponse) {
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -6932,6 +7316,13 @@ func (in *StopInstancesResponse) DeepCopyInto(out *StopInstancesResponse) {
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -7074,6 +7465,13 @@ func (in *SuspendInstancesResponse) DeepCopyInto(out *SuspendInstancesResponse) 
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -7205,6 +7603,13 @@ func (in *SuspendUsersResponse) DeepCopyInto(out *SuspendUsersResponse) {
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -7380,6 +7785,13 @@ func (in *UnpinImagesResponse) DeepCopyInto(out *UnpinImagesResponse) {
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -7507,6 +7919,13 @@ func (in *UpdateCertificatesResponse) DeepCopyInto(out *UpdateCertificatesRespon
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -7633,6 +8052,13 @@ func (in *UpdateCheckpointInstancesResponse) DeepCopyInto(out *UpdateCheckpointI
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -7796,6 +8222,13 @@ func (in *UpdateInstancesResponse) DeepCopyInto(out *UpdateInstancesResponse) {
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -7958,6 +8391,13 @@ func (in *UpdateServiceGroupsResponse) DeepCopyInto(out *UpdateServiceGroupsResp
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -8109,6 +8549,13 @@ func (in *UpdateTemplateInstancesResponse) DeepCopyInto(out *UpdateTemplateInsta
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
@@ -8272,6 +8719,13 @@ func (in *UpdateTemplateVolumesResponse) DeepCopyInto(out *UpdateTemplateVolumes
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -8434,6 +8888,13 @@ func (in *UpdateVolumesResponse) DeepCopyInto(out *UpdateVolumesResponse) {
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
 	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
 		*out = new(uint64)
@@ -8532,6 +8993,11 @@ func (in *Volume) DeepCopyInto(out *Volume) {
 		**out = **in
 	}
 	in.CreatedAt.DeepCopyInto(&out.CreatedAt)
+	if in.Owner != nil {
+		in, out := &in.Owner, &out.Owner
+		*out = new(string)
+		**out = **in
+	}
 	if in.AttachedTo != nil {
 		in, out := &in.AttachedTo, &out.AttachedTo
 		*out = make([]VolumeInstanceID, len(*in))
@@ -8737,6 +9203,13 @@ func (in *WaitInstancesResponse) DeepCopyInto(out *WaitInstancesResponse) {
 		in, out := &in.Errors, &out.Errors
 		*out = make([]ResponseError, len(*in))
 		copy(*out, *in)
+	}
+	if in.Warnings != nil {
+		in, out := &in.Warnings, &out.Warnings
+		*out = make([]ResponseWarning, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
 	}
 	if in.OpTimeUs != nil {
 		in, out := &in.OpTimeUs, &out.OpTimeUs
