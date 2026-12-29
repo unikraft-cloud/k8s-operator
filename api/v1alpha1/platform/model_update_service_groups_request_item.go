@@ -7,45 +7,31 @@
 // +k8s:deepcopy-gen=package
 package platform
 
-import "k8s.io/apimachinery/pkg/runtime"
-
-// A single update operation to be applied to a service group
-// The property to modify.
-// +kubebuilder:validation:Enum=services;domains;soft_limit;hard_limit
-type UpdateServiceGroupsRequestItemProp string
-
-const (
-	UpdateServiceGroupsRequestItemPropServices   UpdateServiceGroupsRequestItemProp = "services"
-	UpdateServiceGroupsRequestItemPropDomains    UpdateServiceGroupsRequestItemProp = "domains"
-	UpdateServiceGroupsRequestItemPropSoft_limit UpdateServiceGroupsRequestItemProp = "soft_limit"
-	UpdateServiceGroupsRequestItemPropHard_limit UpdateServiceGroupsRequestItemProp = "hard_limit"
+import (
+	"k8s.io/apimachinery/pkg/runtime"
 )
 
-// The operation to perform.
-// +kubebuilder:validation:Enum=set;add;del
-type UpdateServiceGroupsRequestItemOp string
-
-const (
-	UpdateServiceGroupsRequestItemOpSet UpdateServiceGroupsRequestItemOp = "set"
-	UpdateServiceGroupsRequestItemOpAdd UpdateServiceGroupsRequestItemOp = "add"
-	UpdateServiceGroupsRequestItemOpDel UpdateServiceGroupsRequestItemOp = "del"
-)
-
+// A single update operation to be applied to a service group.
 type UpdateServiceGroupsRequestItem struct {
-	// (Optional).  A client-provided identifier for tracking this operation in the response.
-	Id *string `json:"id,omitempty"`
-	// The UUID of the service group to update.  Mutually exclusive with name.
+	// The UUID of the resource.
 	Uuid *string `json:"uuid,omitempty"`
-	// The name of the service group to update.  Mutually exclusive with UUID.
+	// The name of the resource.
 	Name *string `json:"name,omitempty"`
+	// A client-provided identifier for tracking this operation in the response.
+	Id *string `json:"id,omitempty"`
 	// The property to modify.
-	Prop UpdateServiceGroupsRequestItemProp `json:"prop"`
-	// The operation to perform.
-	Op UpdateServiceGroupsRequestItemOp `json:"op"`
-	// The value for the update operation:
-	// - For "services": array of Service objects
-	// - For "domains": array of Domain objects
-	// - For "soft_limit": integer (1–65535), must be <= "hard_limit"
-	// - For "hard_limit": integer (1–65535), must be >= "soft_limit"
+	Prop MutableServiceGroupProperty `json:"prop"`
+	// The operation to perform. Defaults to `set`.
+	Op *MutableServiceGroupOperation `json:"op,omitempty"`
+	// The value for the update operation. The type depends on the property and operation:
+	// - For "services": array of service objects, as in `services` of the create
+	// request. SET replaces all services, ADD adds them, and DEL removes the services
+	// with the given port and protocol, skipping those the group does not have.
+	// - For "domains": array of domain objects, as in `domains` of the create request.
+	// SET replaces all domains, ADD adds them, and DEL removes the domains with the given name,
+	// skipping those the group does not have.
+	// - For "soft_limit": integer from 1 to 65535 (SET only)
+	// - For "hard_limit": integer from 1 to 65535 (SET only)
+	// - For "autokill": object with time_ms field (SET only)
 	Value *runtime.RawExtension `json:"value,omitempty"`
 }
