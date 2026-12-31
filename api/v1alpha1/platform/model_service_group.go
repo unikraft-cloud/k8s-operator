@@ -45,6 +45,9 @@ type ServiceGroup struct {
 	Node *string `json:"node,omitempty"`
 	// The time the service was created.
 	CreatedAt metav1.Time `json:"created_at"`
+	// The UUID of the user that owns the service. Only returned to callers
+	// with the `root` permission.
+	Owner *string `json:"owner,omitempty"`
 	// Indicates if the service will stay remain even after the last instance
 	// detached. If this is set to false, the service will be deleted when the
 	// last instance detached from it. If this is set to true, the service will

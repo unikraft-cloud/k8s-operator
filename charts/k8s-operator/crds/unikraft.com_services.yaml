@@ -326,6 +326,11 @@ spec:
                                       Only present when the certificate has been issued.
                                     format: date-time
                                     type: string
+                                  owner:
+                                    description: |-
+                                      The UUID of the user that owns the certificate. Only returned to callers
+                                      with the `root` permission.
+                                    type: string
                                   serial_number:
                                     description: |-
                                       The unique serial number assigned to the certificate by the issuing CA.
@@ -467,6 +472,11 @@ spec:
                           description: |-
                             The name of the node the resource is placed on. Only present on metros
                             that span multiple nodes.
+                          type: string
+                        owner:
+                          description: |-
+                            The UUID of the user that owns the service. Only returned to callers
+                            with the `root` permission.
                           type: string
                         persistent:
                           description: |-
@@ -620,6 +630,27 @@ spec:
                 - error
                 - partial_success
                 type: string
+              warnings:
+                description: A list of warnings about the request, set also on failed
+                  requests.
+                items:
+                  description: A warning about an API request, such as the use of
+                    a deprecated field.
+                  properties:
+                    message:
+                      description: The description of the warning.
+                      type: string
+                    type:
+                      description: The type of the warning. Not set for a generic
+                        warning.
+                      enum:
+                      - deprecated_migration
+                      - deprecated_removal
+                      type: string
+                  required:
+                  - message
+                  type: object
+                type: array
             required:
             - status
             type: object
