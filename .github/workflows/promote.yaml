@@ -1,0 +1,16 @@
+name: promote
+
+on:
+  push:
+    branches: [prod-staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  promote:
+    permissions:
+      contents: read
+      id-token: write
+    uses: unikraft-cloud/x/.github/workflows/promote.yaml@prod-staging
