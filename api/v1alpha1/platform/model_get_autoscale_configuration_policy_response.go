@@ -7,15 +7,18 @@
 // +k8s:deepcopy-gen=package
 package platform
 
+// The response message for getting an autoscale configuration policy.
 type GetAutoscaleConfigurationPolicyResponse struct {
 	// The status of the response.
 	Status ResponseStatus `json:"status"`
 	// An optional message providing additional information about the status.
 	Message *string `json:"message,omitempty"`
 	// The response data for this request.
-	Data GetAutoscaleConfigurationPolicyResponseData `json:"data"`
+	Data *GetAutoscaleConfigurationPolicyResponseData `json:"data,omitempty"`
 	// A list of errors which may have occurred during the request.
 	Errors []ResponseError `json:"errors,omitempty"`
+	// A list of warnings about the request, set also on failed requests.
+	Warnings []ResponseWarning `json:"warnings,omitempty"`
 	// The operation time in microseconds.
 	OpTimeUs *uint64 `json:"op_time_us,omitempty"`
 }

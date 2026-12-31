@@ -9,6 +9,12 @@ package platform
 
 // Per-item result for a delete autoscale configurations operation.
 type DeleteAutoscaleConfigurationsResponseServiceGroup struct {
+	// Indicates whether the operation was successful for this item.
+	Status ResponseStatus `json:"status"`
+	// An optional message providing additional information.
+	Message *string `json:"message,omitempty"`
+	// An optional error code.
+	Error *int32 `json:"error,omitempty"`
 	// The UUID of the resource.
 	Uuid string `json:"uuid"`
 	// The human-readable name of the resource.
@@ -16,10 +22,4 @@ type DeleteAutoscaleConfigurationsResponseServiceGroup struct {
 	// The name of the node the resource is placed on. Only present on metros
 	// that span multiple nodes.
 	Node *string `json:"node,omitempty"`
-	// The status of the response.
-	Status ResponseStatus `json:"status"`
-	// An optional message providing additional information about the status.
-	Message *string `json:"message,omitempty"`
-	// An optional error code providing additional information about the status.
-	Error *int32 `json:"error,omitempty"`
 }
